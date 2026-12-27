@@ -11,8 +11,8 @@ Tried by script in the kit's test page, in Chromium: all sliders, typing a value
 editor is open, damaged states, reopening the editor. The editor looks like the original's picture, `images/lamb.png`.
 
 The sound was compared with the original, built natively for arm64: 186 renders with every parameter, random settings and moving
-parameters, 44.1 to 192 kHz, blocks of 64 to 1024 samples. 177 are identical to the bit, and the others differ by less than -145 dB. A native
-build of this branch gives the original's samples in the cases that differed. Hosts that use wclap-bridge turn samples above +40 dB into
+parameters, 44.1 to 192 kHz, blocks of 64 to 1024 samples. 181 are identical to the bit, and the others differ by less than -145 dB. With the
+same maths library in both, all 186 are identical. Hosts that use wclap-bridge turn samples above +40 dB into
 silence, which the original's extreme gains can reach.
 
 One NaN, infinite or huge sample doesn't silence it for good. With "adaptive release" at 100 %, lamb is a slow leveler, and after such a sample it takes about
@@ -23,6 +23,7 @@ half a minute until the level is back, as the original's algorithm has it. A res
 - lamb is heavy, as its author says. At 192 kHz it takes several times as much as at 48 kHz.
 - In the latency mode "minimal", the latency changes with attack, release hold and lookahead. The host then starts the plugin again, and the sound
   has a gap. The mode "fixed", the default, doesn't have this.
+- The corner that resizes the window only works in bundles built with a circuit-forge that passes on the size the editor asks for.
 - Not tested: the page in a native host, touch.
 
 ## What was changed
