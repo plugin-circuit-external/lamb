@@ -12,18 +12,18 @@ editor is open, damaged states, reopening the editor. The editor looks like the 
 
 The sound was compared with the original, built natively for arm64: 186 renders with every parameter, random settings and moving
 parameters, 44.1 to 192 kHz, blocks of 64 to 1024 samples. 181 are identical to the bit, and the others differ by less than -145 dB. With the
-same maths library in both, all 186 are identical. Hosts that use wclap-bridge turn samples above +40 dB into
-silence, which the original's extreme gains can reach.
+same maths library in both, all 186 are identical. Input and output are limited to 40 dBFS, which the original's extreme gains can exceed: its
+samples above that were limited, too, for this comparison.
 
-One NaN, infinite or huge sample doesn't silence it for good. With "adaptive release" at 100 %, lamb is a slow leveler, and after such a sample it takes about
-half a minute until the level is back, as the original's algorithm has it. A reset ends it at once.
+One NaN, infinite or huge sample doesn't silence it for good. With "adaptive release" at 100 %, lamb is a slow leveler: after a single peak of 20 dBFS
+it takes 7 to 8 seconds until the level is back, after one of 40 dBFS 16 to 25. That is the original's release, not a fault. A reset ends it at once.
 
 ## What to know
 
 - lamb is heavy, as its author says. At 192 kHz it takes several times as much as at 48 kHz.
 - In the latency mode "minimal", the latency changes with attack, release hold and lookahead. The host then starts the plugin again, and the sound
   has a gap. The mode "fixed", the default, doesn't have this.
-- The corner that resizes the window only works in bundles built with a circuit-forge that passes on the size the editor asks for.
+- The corner resizes the window. A state with another size, loaded while the editor is open, doesn't change the size.
 - Not tested: the page in a native host, touch.
 
 ## What was changed
@@ -32,7 +32,7 @@ half a minute until the level is back, as the original's algorithm has it. A res
   lock. The module writes the peaks and the smallest gain of every 8 samples to a buffer of a fixed size, without a lock, and counts the
   histogram's bins itself. The editor in the page (`wclap/src/page.rs`) puts them into the original's graphs.
 - Fixed, as the original has them, too:
-  - A sample that is no finite number ended the plugin when the editor was open. It counts as 0 now.
+  - A sample that is no finite number ended the plugin when the editor was open. It counts as 0 now, and a huge one comes out with 40 dBFS at most.
   - `reset()` left up to 100 ms of old sound in the delays.
   - The graphs "left" and "right" were shown when the editor opened, also when they were switched off.
   - A new time for the graphs waited for the audio to run.

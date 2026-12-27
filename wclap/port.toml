@@ -27,3 +27,9 @@ crates = ["faust-types"]
 license = "MIT OR Apache-2.0"
 url = "https://github.com/Frando/rust-faust"
 notice = ["wclap/licenses/rust-faust-MIT.txt"]
+
+[[component]]
+name = "cyma"
+crates = ["cyma"]
+url = "https://github.com/magnetophon/cyma"
+note = "commit c6f305a, in wclap/cyma"

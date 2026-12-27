@@ -483,10 +483,11 @@ impl Plugin for Lamb {
         context: &mut impl ProcessContext<Self>,
     ) -> ProcessStatus {
         let count = buffer.samples() as i32;
-        // One sample that is no finite number would stay in the delays, and end the histogram's search
+        // One sample that is no finite number would stay in the delays, and end the histogram's search. A huge one would come out again
+        const LIMIT: f32 = 100.0; // 40 dBFS
         for channel in buffer.as_slice() {
-            for sample in channel.iter_mut().filter(|sample| !sample.is_finite()) {
-                *sample = 0.0;
+            for sample in channel.iter_mut() {
+                *sample = if sample.is_finite() { sample.clamp(-LIMIT, LIMIT) } else { 0.0 };
             }
         }
         self.accum_buffer.read_from_buffer(buffer);
@@ -497,9 +498,11 @@ impl Plugin for Lamb {
         context.set_latency_samples(self.latency_samples());
 
         let output = buffer.as_slice();
+        // Hosts may take samples from 100 on for a fault and silence them
+        const BELOW: f32 = LIMIT.next_down();
         for i in 0..count as usize {
-            output[0][i] = self.temp_output_buffer_l[i] as f32;
-            output[1][i] = self.temp_output_buffer_r[i] as f32;
+            output[0][i] = (self.temp_output_buffer_l[i] as f32).clamp(-BELOW, BELOW);
+            output[1][i] = (self.temp_output_buffer_r[i] as f32).clamp(-BELOW, BELOW);
         }
 
         if self.params.editor_state.is_open() {
