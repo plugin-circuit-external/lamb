@@ -1,0 +1,18 @@
+# cyma, commit c6f305a7750c11dabe3a1a855fda49d3079c689a: the repository in ../../Cargo.toml is gone, https://github.com/magnetophon/cyma has the
+# same commit. Its sources are unchanged. NIH-plug comes without VST3 here.
+[package]
+name = "cyma"
+version = "0.1.0"
+edition = "2021"
+license = "MPL-2.0"
+description = "Composable views and associated data structures for nih-plug UIs made using VIZIA"
+
+[lib]
+doctest = false
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", default-features = false }
+nih_plug_vizia = { git = "https://github.com/robbert-vdh/nih-plug.git" }
+lazy_static = "1.4.0"
+realfft = "3.3.0"
+triple_buffer = "7.0.0"

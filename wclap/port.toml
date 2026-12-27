@@ -1,0 +1,29 @@
+title = "lamb"
+description = "Lookahead compressor and limiter that sounds as clean as possible, or as dirty as you want"
+authors = ["Bart Brouns"]
+license = "AGPL-3.0-only"
+homepage = "https://magnetophon.nl"
+
+[upstream]
+repository = "https://github.com/magnetophon/lamb-rs"
+commit = "57e935825fdaa7b72f9b30d92c0449df1cc4b82e"
+changes = "Built for WebAssembly, with the editor as a separate web module."
+
+[[component]]
+name = "OneTrick (buffer)"
+license = "GPL-3.0-or-later"
+url = "https://punklabs.com"
+notice = ["src/buffer.rs:1-27"]
+
+[[component]]
+name = "Faust libraries (in the generated DSP)"
+license = "AGPL-3.0-only AND GPL-3.0-only AND MIT AND LGPL-2.1-or-later WITH LGPL-3.0-linking-exception"
+url = "https://github.com/grame-cncm/faustlibraries"
+notice = ["src/dsp_48k.rs:298-342"]
+
+[[component]]
+name = "faust-types"
+crates = ["faust-types"]
+license = "MIT OR Apache-2.0"
+url = "https://github.com/Frando/rust-faust"
+notice = ["wclap/licenses/rust-faust-MIT.txt"]

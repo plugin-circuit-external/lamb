@@ -25,22 +25,16 @@ struct LambData {
     gr_buffer_l: Arc<Mutex<MinimaBuffer>>,
     gr_buffer_r: Arc<Mutex<MinimaBuffer>>,
     histogram_buffer: Arc<Mutex<HistogramBuffer>>,
-    show_left: bool,
-    show_right: bool,
 }
 
-impl LambData {}
-pub enum AppEvent {
-    ShowLeft,
-    ShowRight,
+impl Model for LambData {}
+
+// Right from the start, and when the host changes them
+fn show_left() -> impl Lens<Target = bool> {
+    LambData::params.map(|params| params.show_left.value())
 }
-impl Model for LambData {
-    fn event(&mut self, _cx: &mut EventContext, event: &mut Event) {
-        event.map(|app_event, _meta| match app_event {
-            AppEvent::ShowLeft => self.show_left = self.params.show_left.value(),
-            AppEvent::ShowRight => self.show_right = self.params.show_right.value(),
-        });
-    }
+fn show_right() -> impl Lens<Target = bool> {
+    LambData::params.map(|params| params.show_right.value())
 }
 
 // Makes sense to also define this here, makes it a bit easier to keep track of
@@ -74,8 +68,6 @@ pub(crate) fn create(
             gr_buffer_l: gr_buffer_l.clone(),
             gr_buffer_r: gr_buffer_r.clone(),
             histogram_buffer: histogram_buffer.clone(),
-            show_left: true,
-            show_right: true,
         }
         .build(cx);
 
@@ -198,13 +190,11 @@ pub(crate) fn create(
                                 .width(Stretch(1.0));
                             HStack::new(cx, |cx| {
                                 ParamButton::new(cx, LambData::params, |params| &params.show_left)
-                                    .on_press(|ex| ex.emit(AppEvent::ShowLeft))
                                     .disable_scroll_wheel()
                                     .with_label("left")
                                     .class("center")
                                     .width(Stretch(1.0));
                                 ParamButton::new(cx, LambData::params, |params| &params.show_right)
-                                    .on_press(|ex| ex.emit(AppEvent::ShowRight))
                                     .disable_scroll_wheel()
                                     .with_label("right")
                                     .class("center")
@@ -425,7 +415,7 @@ fn peak_graph(cx: &mut Context) {
                 (METER_MIN, METER_MAX),
                 ValueScaling::Decibels,
             )
-            .visibility(LambData::show_left)
+            .visibility(show_left())
             .color(Color::rgba(0, 0, 255, 30))
             .background_color(Color::rgba(0, 0, 0, 40));
 
@@ -436,7 +426,7 @@ fn peak_graph(cx: &mut Context) {
                 (METER_MIN, METER_MAX),
                 ValueScaling::Decibels,
             )
-            .visibility(LambData::show_right)
+            .visibility(show_right())
             .color(Color::rgba(255, 0, 0, 30))
             .background_color(Color::rgba(0, 0, 0, 40));
             // histogram, under the GR graph
@@ -451,7 +441,7 @@ fn peak_graph(cx: &mut Context) {
                 (METER_MIN, METER_MAX),
                 ValueScaling::Decibels,
             )
-            .visibility(LambData::show_left)
+            .visibility(show_left())
             .color(Color::rgba(0, 0, 255, 255))
             .background_color(Color::rgba(250, 250, 250, 50))
             .fill_from_value(0.0);
@@ -462,7 +452,7 @@ fn peak_graph(cx: &mut Context) {
                 (METER_MIN, METER_MAX),
                 ValueScaling::Decibels,
             )
-            .visibility(LambData::show_right)
+            .visibility(show_right())
             .color(Color::rgba(255, 0, 0, 255))
             .background_color(Color::rgba(250, 250, 250, 50))
             .fill_from_value(0.0);
@@ -479,12 +469,12 @@ fn peak_graph(cx: &mut Context) {
                         ValueScaling::Decibels,
                         Orientation::Vertical,
                     )
-                        .visibility(LambData::show_left)
+                        .visibility(show_left())
                         .background_color(Color::rgb(203, 203, 203))
                         .color(Color::rgb(0, 0, 255))
                         .fill_from_value(0.0);
                 })
-                    .visibility(LambData::show_left)
+                    .visibility(show_left())
                     .left(Pixels(4.0))
                     .width(Pixels(15.0));
                 HStack::new(cx, |cx| {
@@ -495,12 +485,12 @@ fn peak_graph(cx: &mut Context) {
                         ValueScaling::Decibels,
                         Orientation::Vertical,
                     )
-                        .visibility(LambData::show_right)
+                        .visibility(show_right())
                         .background_color(Color::rgb(203, 203, 203))
                         .color(Color::rgb(255, 0, 0))
                         .fill_from_value(0.0);
                 })
-                    .visibility(LambData::show_right)
+                    .visibility(show_right())
                     .width(Pixels(15.0));
                 // level
                 Meter::new(
@@ -510,7 +500,7 @@ fn peak_graph(cx: &mut Context) {
                     ValueScaling::Decibels,
                     Orientation::Vertical,
                 )
-                    .visibility(LambData::show_left)
+                    .visibility(show_left())
                     .width(Pixels(15.0))
                     .color(Color::rgba(0, 0, 255, 255))
                     .background_color(Color::rgba(178, 178, 178, 255));
@@ -521,7 +511,7 @@ fn peak_graph(cx: &mut Context) {
                     ValueScaling::Decibels,
                     Orientation::Vertical,
                 )
-                    .visibility(LambData::show_right)
+                    .visibility(show_right())
                     .width(Pixels(15.0))
                     .color(Color::rgba(255, 0, 0, 255))
                     .background_color(Color::rgba(178, 178, 178, 255));

@@ -2,6 +2,8 @@
 
 # lamb 🐑
 
+This fork is a modified version: it adds a WebAssembly build ([WebCLAP](https://github.com/WebCLAP)) of [lamb](https://github.com/magnetophon/lamb-rs), see [wclap/NOTES.md](wclap/NOTES.md). It is not an official build. The licence is the original's, AGPL-3.0.
+
 A lookahead compressor/limiter that's soft as a lamb. 
 
 <p align=”center”>

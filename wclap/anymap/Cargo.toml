@@ -1,0 +1,10 @@
+# anymap 1.0.0-beta.2 of crates.io. In src/any.rs one cast became a transmute: today's Rust refuses the cast (E0804).
+[package]
+name = "anymap"
+version = "1.0.0-beta.2"
+edition = "2018"
+license = "BlueOak-1.0.0 OR MIT OR Apache-2.0"
+
+[features]
+default = ["std"]
+std = []
