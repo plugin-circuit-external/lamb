@@ -13,13 +13,18 @@ changes = "Built for WebAssembly, with the editor as a separate web module."
 name = "OneTrick (buffer)"
 license = "GPL-3.0-or-later"
 url = "https://punklabs.com"
-notice = ["src/buffer.rs:1-27"]
+notice = ["src/buffer.rs:1-27", "wclap/licenses/GPL-3.0.txt"]
 
 [[component]]
 name = "Faust libraries (in the generated DSP)"
 license = "AGPL-3.0-only AND GPL-3.0-only AND MIT AND LGPL-2.1-or-later WITH LGPL-3.0-linking-exception"
 url = "https://github.com/grame-cncm/faustlibraries"
-notice = ["src/dsp_48k.rs:298-342"]
+revision = "33855f00c9ed375bd19a301840d54bd853fc5d28"
+note = "as of 5 January 2024, that is Faust 2.70.3"
+copyright = ["Copyright (C) 2018 Bart Brouns", "Copyright (c) 2020 Bart Brouns", "Copyright (C) 2023 Bart Brouns",
+             "Copyright (C) 2003-2017 by Julius O. Smith III", "Copyright (C) 2003-2020 GRAME, Centre National de Creation Musicale"]
+paths = ["src/dsp_48k.rs", "src/dsp_96k.rs", "src/dsp_192k.rs"]
+notice = ["wclap/licenses/faustlibraries.txt", "wclap/licenses/GPL-3.0.txt"]
 
 [[component]]
 name = "faust-types"
