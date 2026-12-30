@@ -23,7 +23,6 @@ revision = "33855f00c9ed375bd19a301840d54bd853fc5d28"
 note = "as of 5 January 2024, that is Faust 2.70.3"
 copyright = ["Copyright (C) 2018 Bart Brouns", "Copyright (c) 2020 Bart Brouns", "Copyright (C) 2023 Bart Brouns",
              "Copyright (C) 2003-2017 by Julius O. Smith III", "Copyright (C) 2003-2020 GRAME, Centre National de Creation Musicale"]
-paths = ["src/dsp_48k.rs", "src/dsp_96k.rs", "src/dsp_192k.rs"]
 notice = ["wclap/licenses/faustlibraries.txt", "wclap/licenses/GPL-3.0.txt"]
 
 [[component]]
