@@ -17,7 +17,7 @@ notice = ["src/buffer.rs:1-27", "wclap/licenses/GPL-3.0.txt"]
 
 [[component]]
 name = "Faust libraries (in the generated DSP)"
-license = "AGPL-3.0-only AND GPL-3.0-only AND MIT AND LGPL-2.1-or-later WITH LGPL-3.0-linking-exception"
+license = "AGPL-3.0-only AND GPL-3.0-only AND MIT AND LGPL-2.1-or-later WITH AdditionRef-Faust-exception"
 url = "https://github.com/grame-cncm/faustlibraries"
 revision = "33855f00c9ed375bd19a301840d54bd853fc5d28"
 note = "as of 5 January 2024, that is Faust 2.70.3"
